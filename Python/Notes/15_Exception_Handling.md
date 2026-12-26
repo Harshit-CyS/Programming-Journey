@@ -456,9 +456,94 @@ The goal is not to hide errors. The goal is to handle expected problems clearly 
 | `KeyError` | Missing dictionary key |
 | `FileNotFoundError` | File or directory not found |
 
+
 ---
 
-## 12. Summary
+## 13. Knowledge Check
+
+### Question 1: What happens when this code runs?
+
+```python
+try:
+    print(10 / 0)
+
+except ZeroDivisionError:
+    print("Error")
+
+else:
+    print("Success")
+```
+
+**Answer:** Only `Error` is printed.
+
+**Explanation:** Division by zero raises `ZeroDivisionError`. The matching `except` block runs, and the `else` block is skipped because the `try` block did not complete successfully.
+
+### Question 2: Which keyword deliberately raises an exception?
+
+**Answer:** `raise`
+
+**Explanation:** The `raise` keyword explicitly generates an exception. The `except` keyword handles a matching exception.
+
+### Question 3: When does the `else` block execute?
+
+**Answer:** When the `try` block completes without raising an exception.
+
+**Explanation:** The `else` block is intended for code that should run only after successful execution of the `try` block.
+
+### Question 4: Which statements about `finally` are correct?
+
+- It can be used for cleanup operations.
+- It normally runs whether an exception occurs or not.
+
+**Answer:** Both statements are correct.
+
+**Explanation:** The `finally` block is commonly used to release resources or perform cleanup. It does not itself handle exceptions. An `except` block handles matching exceptions.
+
+### Question 5: What exception does `int("hello")` raise?
+
+**Answer:** `ValueError`
+
+**Explanation:** The argument is a string, which is an accepted input type for `int()`, but its contents do not represent a valid integer.
+
+---
+
+## 14. Interview Questions
+
+**Q1. What is exception handling in Python?**
+
+Exception handling is the process of detecting and managing runtime errors so that a program can respond to unexpected situations in a controlled way.
+
+**Q2. What is the difference between a syntax error and an exception?**
+
+A syntax error occurs when code does not follow Python's grammar. An exception occurs during execution when an operation cannot be completed normally.
+
+**Q3. What is the difference between `except` and `finally`?**
+
+`except` handles a matching exception, whereas `finally` is used for code that should run during normal control flow whether an exception occurs or not.
+
+**Q4. What is the purpose of the `else` block?**
+
+The `else` block executes only when the `try` block completes without raising an exception.
+
+**Q5. What is the purpose of the `raise` keyword?**
+
+The `raise` keyword deliberately generates an exception.
+
+**Q6. What is a custom exception?**
+
+A custom exception is a programmer-defined exception class, usually created by inheriting from Python's built-in `Exception` class.
+
+**Q7. Why should we avoid a bare `except`?**
+
+A bare `except` can catch exceptions that ordinary application code should not suppress. Catching specific exception types makes programs easier to debug and maintain.
+
+**Q8. What is the difference between `ValueError` and `TypeError`?**
+
+`ValueError` occurs when an operation receives an acceptable type but an inappropriate value. `TypeError` occurs when an operation is used with an inappropriate type.
+
+---
+
+## 15. Summary Revision
 
 Exception Handling allows Python programs to respond to runtime errors in a controlled and understandable way.
 
@@ -477,4 +562,4 @@ The essential concepts are:
 
 **Remember:** Exception handling should make errors manageable, not hide them.
 
-**Topic 15 completed: Exception Handling (Theory).**
+**Topic 15 completed: Exception Handling.**
